@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Legal Documents — Perfectdoc Admin | admin.perfectdoc.in</title>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Alata&family=Source+Code+Pro:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="bg-surface-container-low text-pure-black font-body antialiased min-h-screen">
+  <div id="auth-guard-screen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="text-sm font-label text-muted-grey">Verifying administrator session...</div>
+  </div>
+
+  <div id="admin-app-shell" hidden class="min-h-screen flex">
+    <div id="admin-sidebar-mount" class="flex"></div>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-pure-black">Legal Documents</h1>
+            <p class="text-sm text-muted-grey mt-1">Write or paste your Privacy Policy, Refund &amp; Cancellation Policy, Terms &amp; Conditions, Cookie Policy, and Disclaimer.</p>
+          </div>
+          <button type="button" id="legal-preview-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] border border-royal-blue bg-surface hover:bg-light-blue text-royal-blue text-xs font-label font-semibold">
+            <span class="material-symbols-outlined text-[18px]">visibility</span>
+            <span>Preview Document</span>
+          </button>
+        </div>
+
+        <!-- Document Tabs -->
+        <div id="legal-tabs" class="bg-surface border border-outline-variant rounded-2xl p-3 flex flex-wrap gap-2"></div>
+
+        <!-- Editor Card -->
+        <section class="bg-surface border border-outline-variant rounded-2xl p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-outline-variant pb-4">
+            <div>
+              <h2 id="legal-editor-heading" class="font-headline text-xl font-bold text-pure-black">Document Editor</h2>
+              <p id="legal-editor-meta" class="text-xs text-muted-grey mt-0.5"></p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-label font-semibold cursor-pointer">
+              <input id="legal-is-active" type="checkbox" checked class="rounded border-outline text-royal-blue">
+              <span>Published on Public Website</span>
+            </label>
+          </div>
+
+          <form id="legal-doc-form" class="space-y-4">
+            <div>
+              <label for="legal-title-input" class="block text-xs font-label font-semibold mb-1">Document Title *</label>
+              <input id="legal-title-input" type="text" required maxlength="160" class="w-full rounded-[10px] border-outline text-sm">
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="legal-content-input" class="block text-xs font-label font-semibold">Document Content (Plain text or safe HTML tags like &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;)</label>
+                <span class="text-[11px] text-muted-grey font-mono" id="legal-slug-badge"></span>
+              </div>
+              <textarea id="legal-content-input" rows="16" required class="w-full rounded-[10px] border-outline text-sm font-mono leading-relaxed"></textarea>
+              <p class="text-[11px] text-muted-grey mt-1">
+                You can write plain paragraphs or paste clean HTML headings/lists. Unsafe scripts are automatically stripped for security.
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-outline-variant">
+              <span class="text-xs text-muted-grey">Public URL path: <code id="legal-public-path" class="font-mono text-royal-blue"></code></span>
+              <button type="submit" id="legal-save-btn" class="px-6 py-2.5 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover text-white text-xs font-label font-semibold">
+                Save Document
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="legal-preview-modal" hidden class="fixed inset-0 z-50 pd-modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-surface border border-outline-variant rounded-2xl max-w-3xl w-full p-6 sm:p-8 space-y-4 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h2 id="legal-preview-title" class="font-headline text-xl font-bold"></h2>
+        <button type="button" id="legal-preview-close" class="p-1.5 rounded-lg text-muted-grey hover:bg-surface-container-low">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div id="legal-preview-body" class="space-y-3 text-sm text-muted-grey leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/legal-documents.js"></script>
+</body>
+</html>

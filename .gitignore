@@ -1,0 +1,43 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+*firebase-adminsdk*.json
+serviceAccountKey*.json
+*.pem
+*.key
+*.crt
+
+# Local design references (not tracked in Git)
+ui_design/
+design/
+
+# Python / Flask
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+instance/
+
+# Databases & logs
+*.sqlite
+*.db
+*.log
+logs/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

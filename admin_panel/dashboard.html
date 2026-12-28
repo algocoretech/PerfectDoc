@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard — Perfectdoc Admin | admin.perfectdoc.in</title>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Alata&family=Source+Code+Pro:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="bg-surface-container-low text-pure-black font-body antialiased min-h-screen">
+  <div id="auth-guard-screen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="text-sm font-label text-muted-grey">Verifying administrator session...</div>
+  </div>
+
+  <div id="admin-app-shell" hidden class="min-h-screen flex">
+    <div id="admin-sidebar-mount" class="flex"></div>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-pure-black">Dashboard</h1>
+            <p class="text-sm text-muted-grey mt-1">Welcome to your Perfectdoc management dashboard.</p>
+          </div>
+          <a href="/inquiries" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover text-white text-xs font-label font-semibold">
+            <span class="material-symbols-outlined text-[18px]">inbox</span>
+            <span>View Inquiries</span>
+          </a>
+        </div>
+
+        <!-- 6 Summary Stat Cards -->
+        <div id="dashboard-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Recent Inquiries Card -->
+        <section class="bg-surface border border-outline-variant rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between gap-4">
+            <div>
+              <h2 class="font-title text-base font-semibold text-pure-black">Recent Inquiries</h2>
+              <p class="text-xs text-muted-grey">Latest inquiries submitted through perfectdoc.in</p>
+            </div>
+            <a href="/inquiries" class="text-xs font-label font-semibold text-royal-blue hover:underline">View All Inquiries</a>
+          </div>
+          <div id="dashboard-recent-inquiries" class="overflow-x-auto"></div>
+        </section>
+
+        <!-- Service Overview + Recent Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <section class="lg:col-span-7 space-y-3">
+            <h2 class="font-title text-base font-semibold text-pure-black">Service Overview</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-surface border border-outline-variant rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-xl bg-light-blue text-royal-blue flex items-center justify-center">
+                    <span class="material-symbols-outlined">description</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-light-blue text-royal-blue text-[11px] font-label font-semibold">Division 1</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-base font-semibold text-pure-black">Document Services</h3>
+                  <p class="text-xs text-muted-grey mt-1">Active Categories: <strong id="ov-doc-cats" class="text-pure-black">0</strong></p>
+                  <p class="text-xs text-muted-grey">Active Services: <strong id="ov-doc-svcs" class="text-pure-black">0</strong></p>
+                </div>
+                <a href="/services?division=document" class="inline-flex items-center gap-1 text-xs font-label font-semibold text-royal-blue hover:underline">
+                  Manage Document Services &rarr;
+                </a>
+              </div>
+
+              <div class="bg-surface border border-outline-variant rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-xl bg-light-orange text-travel-orange flex items-center justify-center">
+                    <span class="material-symbols-outlined">flight_takeoff</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-light-orange text-on-light-orange text-[11px] font-label font-semibold">Division 2</span>
+                </div>
+                <div>
+                  <h3 class="font-title text-base font-semibold text-pure-black">Travel Services</h3>
+                  <p class="text-xs text-muted-grey mt-1">Active Categories: <strong id="ov-travel-cats" class="text-pure-black">0</strong></p>
+                  <p class="text-xs text-muted-grey">Active Services: <strong id="ov-travel-svcs" class="text-pure-black">0</strong></p>
+                </div>
+                <a href="/services?division=travel" class="inline-flex items-center gap-1 text-xs font-label font-semibold text-travel-orange-dark hover:underline">
+                  Manage Travel Services &rarr;
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <section class="lg:col-span-5 space-y-3">
+            <h2 class="font-title text-base font-semibold text-pure-black">Recent Activity</h2>
+            <div id="dashboard-recent-activity" class="bg-surface border border-outline-variant rounded-2xl p-5"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

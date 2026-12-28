@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Login — Perfectdoc | admin.perfectdoc.in</title>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Alata&family=Source+Code+Pro:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="min-h-screen bg-surface-container-low text-pure-black font-body flex flex-col justify-between antialiased">
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-surface border border-outline-variant rounded-2xl p-8 shadow-sm space-y-6">
+      <!-- Brand Header -->
+      <div class="text-center space-y-3">
+        <img src="/assets/logo.jpeg" alt="Perfect Document & Travel Center Logo" class="h-14 w-auto mx-auto object-contain">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-blue text-royal-blue font-mono text-xs font-medium">
+          <span class="material-symbols-outlined text-[14px]">shield_lock</span>
+          <span>admin.perfectdoc.in</span>
+        </div>
+        <div>
+          <h1 id="login-heading" class="font-display text-2xl font-bold text-pure-black">Welcome Back</h1>
+          <p id="login-subtitle" class="text-sm text-muted-grey mt-1">Sign in to manage your Perfectdoc website.</p>
+        </div>
+      </div>
+
+      <!-- Alert Banner -->
+      <div id="login-alert" hidden class="p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+
+      <!-- Login Form -->
+      <form id="admin-login-form" novalidate class="space-y-4">
+        <div>
+          <label for="login-email" class="block text-xs font-label font-semibold text-pure-black mb-1.5">Email Address</label>
+          <input id="login-email" type="email" autocomplete="email" required placeholder="Enter your admin email" class="w-full rounded-[10px] border-outline text-sm focus:border-royal-blue focus:ring-royal-blue">
+        </div>
+
+        <div>
+          <label for="login-password" class="block text-xs font-label font-semibold text-pure-black mb-1.5">Password</label>
+          <div class="relative">
+            <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="w-full rounded-[10px] border-outline text-sm pr-10 focus:border-royal-blue focus:ring-royal-blue">
+            <button type="button" id="toggle-login-password" aria-label="Show password" class="absolute inset-y-0 right-0 px-3 text-muted-grey hover:text-pure-black flex items-center">
+              <span class="material-symbols-outlined text-[18px]">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs">
+          <label class="inline-flex items-center gap-2 cursor-pointer text-muted-grey">
+            <input id="login-remember" type="checkbox" checked class="rounded border-outline text-royal-blue focus:ring-royal-blue">
+            <span>Remember me</span>
+          </label>
+          <button type="button" id="show-forgot-btn" class="font-label font-semibold text-royal-blue hover:underline">
+            Forgot Password?
+          </button>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover disabled:opacity-60 text-white font-label text-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[18px]">login</span>
+          <span id="login-submit-label">Login</span>
+        </button>
+
+        <p class="text-center text-xs text-muted-grey pt-2 border-t border-outline-variant">
+          Authorized administrator access only.
+        </p>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="forgot-password-form" hidden novalidate class="space-y-4">
+        <div>
+          <label for="reset-email" class="block text-xs font-label font-semibold text-pure-black mb-1.5">Admin Email Address</label>
+          <input id="reset-email" type="email" autocomplete="email" required placeholder="Enter your registered admin email" class="w-full rounded-[10px] border-outline text-sm focus:border-royal-blue focus:ring-royal-blue">
+        </div>
+
+        <button type="submit" id="reset-submit-btn" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover disabled:opacity-60 text-white font-label text-sm font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[18px]">mail</span>
+          <span id="reset-submit-label">Send Reset Link</span>
+        </button>
+
+        <button type="button" id="back-to-login-btn" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-[10px] border border-outline text-xs font-label font-semibold text-pure-black hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>Back to Login</span>
+        </button>
+      </form>
+    </div>
+
+    <a href="https://perfectdoc.in" class="mt-6 inline-flex items-center gap-1.5 text-xs font-label text-muted-grey hover:text-royal-blue transition-colors">
+      <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+      <span>Return to Public Website (perfectdoc.in)</span>
+    </a>
+  </main>
+
+  <footer class="py-5 text-center text-xs text-muted-grey border-t border-outline-variant bg-surface">
+    &copy; <span id="login-year">2026</span> Perfect Document &amp; Travel Center · Admin Portal
+  </footer>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Inquiry Management — Perfectdoc Admin | admin.perfectdoc.in</title>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Alata&family=Source+Code+Pro:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="bg-surface-container-low text-pure-black font-body antialiased min-h-screen">
+  <div id="auth-guard-screen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="text-sm font-label text-muted-grey">Verifying administrator session...</div>
+  </div>
+
+  <div id="admin-app-shell" hidden class="min-h-screen flex">
+    <div id="admin-sidebar-mount" class="flex"></div>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-pure-black">Inquiry Management</h1>
+          <p class="text-sm text-muted-grey mt-1">View, track, and manage customer inquiries submitted through perfectdoc.in.</p>
+        </div>
+
+        <!-- 4 Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-label text-muted-grey">Total Inquiries</p>
+              <p id="inq-stat-total" class="font-display text-2xl font-bold mt-1">0</p>
+              <p class="text-xs text-muted-grey">All submissions</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-light-blue text-royal-blue flex items-center justify-center"><span class="material-symbols-outlined">inbox</span></div>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-label text-muted-grey">New Inquiries</p>
+              <p id="inq-stat-new" class="font-display text-2xl font-bold mt-1">0</p>
+              <p class="text-xs text-muted-grey">Awaiting review</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-light-orange text-travel-orange flex items-center justify-center"><span class="material-symbols-outlined">mark_email_unread</span></div>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-label text-muted-grey">In Progress</p>
+              <p id="inq-stat-progress" class="font-display text-2xl font-bold mt-1">0</p>
+              <p class="text-xs text-muted-grey">Currently active</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-light-blue text-royal-blue flex items-center justify-center"><span class="material-symbols-outlined">pending_actions</span></div>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-label text-muted-grey">Resolved</p>
+              <p id="inq-stat-resolved" class="font-display text-2xl font-bold mt-1">0</p>
+              <p class="text-xs text-muted-grey">Completed requests</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><span class="material-symbols-outlined">check_circle</span></div>
+          </div>
+        </div>
+
+        <!-- Search & Filter Card -->
+        <section class="bg-surface border border-outline-variant rounded-2xl p-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-6 relative">
+              <span class="material-symbols-outlined text-muted-grey text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+              <input id="inq-search" type="search" placeholder="Search by customer name, mobile number, email, or ID..." class="w-full pl-9 pr-3 py-2.5 rounded-[10px] border-outline text-sm">
+            </div>
+            <div class="md:col-span-3">
+              <select id="inq-filter-division" class="w-full py-2.5 rounded-[10px] border-outline text-sm">
+                <option value="">All Divisions</option>
+                <option value="document">Document Services</option>
+                <option value="travel">Travel Services</option>
+              </select>
+            </div>
+            <div class="md:col-span-3">
+              <select id="inq-filter-category" class="w-full py-2.5 rounded-[10px] border-outline text-sm">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+            <div>
+              <label for="inq-filter-status" class="block text-xs font-label font-semibold text-muted-grey mb-1">Inquiry Status</label>
+              <select id="inq-filter-status" class="w-full py-2 rounded-[10px] border-outline text-sm">
+                <option value="">All Statuses</option>
+                <option value="new">New</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+            <div>
+              <label for="inq-start-date" class="block text-xs font-label font-semibold text-muted-grey mb-1">Start Date</label>
+              <input id="inq-start-date" type="date" class="w-full py-2 rounded-[10px] border-outline text-sm">
+            </div>
+            <div>
+              <label for="inq-end-date" class="block text-xs font-label font-semibold text-muted-grey mb-1">End Date</label>
+              <input id="inq-end-date" type="date" class="w-full py-2 rounded-[10px] border-outline text-sm">
+            </div>
+            <div>
+              <button type="button" id="inq-clear-filters" class="w-full py-2.5 px-4 rounded-[10px] border border-outline bg-surface-container-low hover:bg-surface text-xs font-label font-semibold inline-flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]">filter_alt_off</span>
+                <span>Clear Filters</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inquiries Table -->
+        <section class="bg-surface border border-outline-variant rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-title text-base font-semibold text-pure-black">Customer Inquiries</h2>
+            <span id="inq-records-count" class="text-xs text-muted-grey">0 Records</span>
+          </div>
+          <div id="inq-table-wrap" class="overflow-x-auto"></div>
+          <div class="px-6 py-4 border-t border-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-grey">
+            <div class="flex items-center gap-2">
+              <label for="inq-per-page">Rows per page:</label>
+              <select id="inq-per-page" class="rounded-lg border-outline text-xs py-1">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+              </select>
+              <span id="inq-showing-text"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="inq-prev-btn" class="px-3 py-1.5 rounded-lg border border-outline disabled:opacity-40">Previous</button>
+              <span id="inq-page-badge" class="px-3 py-1.5 rounded-lg bg-royal-blue text-white font-semibold">1</span>
+              <button type="button" id="inq-next-btn" class="px-3 py-1.5 rounded-lg border border-outline disabled:opacity-40">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Inquiry Details Modal -->
+  <div id="inquiry-detail-modal" hidden class="fixed inset-0 z-50 pd-modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="inq-detail-title">
+    <div class="bg-surface border border-outline-variant rounded-2xl max-w-2xl w-full p-6 sm:p-7 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between border-b border-outline-variant pb-3">
+        <div>
+          <span id="inq-detail-ref" class="font-mono text-xs font-semibold text-royal-blue"></span>
+          <h2 id="inq-detail-title" class="font-headline text-xl font-bold text-pure-black mt-0.5">Inquiry Details</h2>
+        </div>
+        <button type="button" id="inq-detail-close" class="p-1.5 rounded-lg text-muted-grey hover:bg-surface-container-low">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div id="inq-detail-body" class="space-y-5 text-sm"></div>
+
+      <div class="border-t border-outline-variant pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="inq-call-link" href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] bg-royal-blue text-white text-xs font-label font-semibold">
+            <span class="material-symbols-outlined text-[16px]">call</span>
+            <span>Call Customer</span>
+          </a>
+          <a id="inq-email-link" href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-[10px] border border-outline text-pure-black text-xs font-label font-semibold hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[16px]">mail</span>
+            <span>Email Customer</span>
+          </a>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="inq-detail-status" class="text-xs font-label font-semibold text-muted-grey">Status:</label>
+          <select id="inq-detail-status" class="rounded-[10px] border-outline text-xs py-2">
+            <option value="new">New</option>
+            <option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed</option>
+          </select>
+          <button type="button" id="inq-save-status-btn" class="px-4 py-2 rounded-[10px] bg-travel-orange hover:bg-travel-orange-dark text-white text-xs font-label font-semibold">Update</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/inquiries.js"></script>
+</body>
+</html>

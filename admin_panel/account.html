@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>My Account — Perfectdoc Admin | admin.perfectdoc.in</title>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Alata&family=Source+Code+Pro:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="bg-surface-container-low text-pure-black font-body antialiased min-h-screen">
+  <div id="auth-guard-screen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="text-sm font-label text-muted-grey">Verifying administrator session...</div>
+  </div>
+
+  <div id="admin-app-shell" hidden class="min-h-screen flex">
+    <div id="admin-sidebar-mount" class="flex"></div>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-pure-black">My Account</h1>
+          <p class="text-sm text-muted-grey mt-1">Manage your administrator profile and account security.</p>
+        </div>
+
+        <!-- Profile Overview & Picture Card -->
+        <section class="bg-surface border border-outline-variant rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex items-center gap-5">
+            <div id="acct-avatar-box" class="w-20 h-20 rounded-full bg-light-blue text-royal-blue flex items-center justify-center overflow-hidden border border-outline-variant shrink-0">
+              <span class="material-symbols-outlined text-4xl">person</span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="acct-display-heading" class="font-headline text-xl font-bold text-pure-black">Authorized Administrator</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-blue text-royal-blue text-xs font-label font-semibold">Single Admin</span>
+              </div>
+              <p id="acct-email-label" class="font-mono text-xs text-muted-grey"></p>
+              <p class="text-xs text-royal-blue inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">verified_user</span>
+                <span>Authentication Provider: Firebase Authentication</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <label for="acct-avatar-input" class="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover text-white text-xs font-label font-semibold">
+              <span class="material-symbols-outlined text-[17px]">photo_camera</span>
+              <span>Change Profile Picture</span>
+            </label>
+            <input id="acct-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            <button type="button" id="acct-remove-avatar-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] border border-red-200 text-red-700 hover:bg-red-50 text-xs font-label font-semibold">
+              <span class="material-symbols-outlined text-[17px]">delete</span>
+              <span>Remove Picture</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Profile Form + Account Security Summary -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <section class="lg:col-span-8 bg-surface border border-outline-variant rounded-2xl p-6 space-y-5">
+            <div>
+              <h2 class="font-title text-lg font-semibold text-pure-black">Profile Information</h2>
+              <p class="text-xs text-muted-grey">Update your administrator display name.</p>
+            </div>
+            <form id="acct-profile-form" class="space-y-4">
+              <div>
+                <label for="acct-name-input" class="block text-xs font-label font-semibold mb-1">Administrator Name *</label>
+                <input id="acct-name-input" type="text" required maxlength="120" class="w-full rounded-[10px] border-outline text-sm">
+              </div>
+              <div>
+                <label for="acct-email-readonly" class="block text-xs font-label font-semibold mb-1">Admin Email Address</label>
+                <input id="acct-email-readonly" type="email" readonly class="w-full rounded-[10px] border-outline bg-surface-container-low text-sm text-muted-grey">
+                <p class="text-[11px] text-muted-grey mt-1">Managed through Firebase Authentication (read-only).</p>
+              </div>
+              <div class="flex justify-end gap-3 pt-2">
+                <button type="submit" class="px-5 py-2.5 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover text-white text-xs font-label font-semibold">Save Changes</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="lg:col-span-4 bg-surface border border-outline-variant rounded-2xl p-6 space-y-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-light-blue text-royal-blue flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">shield</span>
+              </div>
+              <h2 class="font-title text-base font-semibold text-pure-black">Account Security</h2>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div><span class="text-muted-grey block">Authentication Provider</span><strong class="text-pure-black">Firebase</strong></div>
+              <div><span class="text-muted-grey block">Account Type</span><strong class="text-pure-black">Single Administrator</strong></div>
+              <div><span class="text-muted-grey block">Password Management</span><strong class="text-pure-black">Firebase Authentication</strong></div>
+              <div><span class="text-muted-grey block">Account Registration</span><span class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-light-orange text-travel-orange-dark font-label font-semibold">Restricted</span></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Change Password Card -->
+        <section class="bg-surface border border-outline-variant rounded-2xl p-6 space-y-5">
+          <div>
+            <h2 class="font-title text-lg font-semibold text-pure-black">Change Password</h2>
+            <p class="text-xs text-muted-grey">Update your administrator account password via Firebase Authentication.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <form id="acct-password-form" class="lg:col-span-8 space-y-4" novalidate>
+              <div>
+                <label for="pwd-current" class="block text-xs font-label font-semibold mb-1">Current Password *</label>
+                <div class="relative">
+                  <input id="pwd-current" type="password" required class="w-full rounded-[10px] border-outline text-sm pr-10">
+                  <button type="button" data-toggle-pwd="pwd-current" class="pwd-eye absolute inset-y-0 right-0 px-3 text-muted-grey flex items-center" aria-label="Toggle visibility">
+                    <span class="material-symbols-outlined text-[18px]">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="pwd-new" class="block text-xs font-label font-semibold mb-1">New Password *</label>
+                  <div class="relative">
+                    <input id="pwd-new" type="password" required class="w-full rounded-[10px] border-outline text-sm pr-10">
+                    <button type="button" data-toggle-pwd="pwd-new" class="pwd-eye absolute inset-y-0 right-0 px-3 text-muted-grey flex items-center" aria-label="Toggle visibility">
+                      <span class="material-symbols-outlined text-[18px]">visibility</span>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label for="pwd-confirm" class="block text-xs font-label font-semibold mb-1">Confirm New Password *</label>
+                  <div class="relative">
+                    <input id="pwd-confirm" type="password" required class="w-full rounded-[10px] border-outline text-sm pr-10">
+                    <button type="button" data-toggle-pwd="pwd-confirm" class="pwd-eye absolute inset-y-0 right-0 px-3 text-muted-grey flex items-center" aria-label="Toggle visibility">
+                      <span class="material-symbols-outlined text-[18px]">visibility</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button type="button" id="acct-send-reset-btn" class="text-xs font-label font-semibold text-royal-blue hover:underline">
+                  Forgot Password? Send Reset Email
+                </button>
+                <button type="submit" id="acct-pwd-submit-btn" class="px-5 py-2.5 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover text-white text-xs font-label font-semibold">
+                  Update Password
+                </button>
+              </div>
+            </form>
+
+            <div class="lg:col-span-4 bg-surface-container-low border border-outline-variant rounded-xl p-4 space-y-2.5">
+              <p class="font-title text-xs font-semibold text-pure-black">Password Requirements</p>
+              <ul class="space-y-1.5 text-xs text-muted-grey" id="pwd-rules-list">
+                <li data-rule="len" class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">radio_button_unchecked</span> Minimum 8 characters</li>
+                <li data-rule="upper" class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">radio_button_unchecked</span> At least one uppercase letter</li>
+                <li data-rule="lower" class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">radio_button_unchecked</span> At least one lowercase letter</li>
+                <li data-rule="num" class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">radio_button_unchecked</span> At least one number</li>
+                <li data-rule="special" class="flex items-center gap-2"><span class="material-symbols-outlined text-[15px]">radio_button_unchecked</span> At least one special character</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /errors/
+
+Sitemap: https://perfectdoc.in/sitemap.xml

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Home Page FAQs — Perfectdoc Admin | admin.perfectdoc.in</title>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Alata&family=Source+Code+Pro:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body data-faq-page-type="home" data-nav-key="home-faqs" data-page-title="Home Page FAQs" class="bg-surface-container-low text-pure-black font-body antialiased min-h-screen">
+  <div id="auth-guard-screen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="text-sm font-label text-muted-grey">Verifying administrator session...</div>
+  </div>
+
+  <div id="admin-app-shell" hidden class="min-h-screen flex">
+    <div id="admin-sidebar-mount" class="flex"></div>
+    <div class="flex-1 flex flex-col min-w-0">
+      <div id="admin-topbar-mount"></div>
+      <main id="faq-admin-main" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"></main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/faqs.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gallery Management — Perfectdoc Admin | admin.perfectdoc.in</title>
+
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Alata&family=Source+Code+Pro:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="bg-surface-container-low text-pure-black font-body antialiased min-h-screen">
+  <div id="auth-guard-screen" class="min-h-screen flex items-center justify-center p-6">
+    <div class="text-sm font-label text-muted-grey">Verifying administrator session...</div>
+  </div>
+
+  <div id="admin-app-shell" hidden class="min-h-screen flex">
+    <div id="admin-sidebar-mount" class="flex"></div>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <div id="admin-topbar-mount"></div>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-pure-black">Gallery Management</h1>
+            <p class="text-sm text-muted-grey mt-1">Upload images or add external image URLs displayed on the Perfectdoc public website.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" id="open-upload-modal-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover text-white text-xs font-label font-semibold">
+              <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+              <span>Add Gallery Image</span>
+            </button>
+            <button type="button" id="open-gal-cats-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] border border-royal-blue bg-surface hover:bg-light-blue text-royal-blue text-xs font-label font-semibold">
+              <span class="material-symbols-outlined text-[18px]">folder</span>
+              <span>Manage Categories</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex items-center justify-between">
+            <div><p class="text-xs font-label text-muted-grey">Total Images</p><p id="gal-stat-total" class="font-display text-2xl font-bold mt-1">0</p><p class="text-xs text-muted-grey">In media library</p></div>
+            <div class="w-10 h-10 rounded-xl bg-light-blue text-royal-blue flex items-center justify-center"><span class="material-symbols-outlined">photo_library</span></div>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex items-center justify-between">
+            <div><p class="text-xs font-label text-muted-grey">Active Images</p><p id="gal-stat-active" class="font-display text-2xl font-bold mt-1">0</p><p class="text-xs text-muted-grey">Visible on website</p></div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><span class="material-symbols-outlined">visibility</span></div>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex items-center justify-between">
+            <div><p class="text-xs font-label text-muted-grey">Inactive Images</p><p id="gal-stat-inactive" class="font-display text-2xl font-bold mt-1">0</p><p class="text-xs text-muted-grey">Hidden from public</p></div>
+            <div class="w-10 h-10 rounded-xl bg-light-orange text-travel-orange flex items-center justify-center"><span class="material-symbols-outlined">visibility_off</span></div>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex items-center justify-between">
+            <div><p class="text-xs font-label text-muted-grey">Gallery Categories</p><p id="gal-stat-cats" class="font-display text-2xl font-bold mt-1">0</p><p class="text-xs text-muted-grey">Collections</p></div>
+            <div class="w-10 h-10 rounded-xl bg-light-orange text-travel-orange flex items-center justify-center"><span class="material-symbols-outlined">category</span></div>
+          </div>
+        </div>
+
+        <!-- Filter & View Mode Bar -->
+        <section class="bg-surface border border-outline-variant rounded-2xl p-4 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5 relative">
+              <span class="material-symbols-outlined text-muted-grey text-[18px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+              <input id="gal-search" type="search" placeholder="Search image title..." class="w-full pl-9 pr-3 py-2 rounded-[10px] border-outline text-sm">
+            </div>
+            <div class="md:col-span-3">
+              <select id="gal-filter-cat" class="w-full py-2 rounded-[10px] border-outline text-sm">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select id="gal-filter-status" class="w-full py-2 rounded-[10px] border-outline text-sm">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <select id="gal-sort" class="w-full py-2 rounded-[10px] border-outline text-sm">
+                <option value="display_order">Sort: Display Order</option>
+                <option value="newest">Sort: Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" id="gal-view-grid" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-royal-blue text-white text-xs font-label font-semibold">
+              <span class="material-symbols-outlined text-[16px]">grid_view</span>
+              <span>Grid View</span>
+            </button>
+            <button type="button" id="gal-view-list" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-outline text-pure-black text-xs font-label font-semibold">
+              <span class="material-symbols-outlined text-[16px]">view_list</span>
+              <span>List View</span>
+            </button>
+          </div>
+        </section>
+
+        <div id="gal-content-wrap"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Gallery Image Modal -->
+  <div id="gal-image-modal" hidden class="fixed inset-0 z-50 pd-modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gal-modal-title">
+    <div class="bg-surface border border-outline-variant rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h2 id="gal-modal-title" class="font-headline text-xl font-bold">Add Gallery Image</h2>
+        <button type="button" class="close-gal-modal p-1 rounded-lg text-muted-grey hover:bg-surface-container-low" data-target="gal-image-modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="gal-image-form" class="space-y-4">
+        <input type="hidden" id="gal-img-id">
+
+        <!-- Source Mode Tabs -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-surface-container-low border border-outline-variant">
+          <button type="button" id="mode-upload-btn" class="py-2 rounded-lg text-xs font-label font-semibold bg-royal-blue text-white">Option 1: Upload File</button>
+          <button type="button" id="mode-url-btn" class="py-2 rounded-lg text-xs font-label font-semibold text-pure-black">Option 2: Image URL</button>
+        </div>
+
+        <!-- Option 1: File Upload -->
+        <div id="gal-upload-panel" class="space-y-2">
+          <label for="gal-file-input" class="block text-xs font-label font-semibold">Image File (JPEG, PNG, WebP · Max 1 MB)</label>
+          <input id="gal-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-light-blue file:text-royal-blue file:font-label file:font-semibold">
+          <p id="gal-file-error" class="text-xs text-red-600" hidden></p>
+          <div id="gal-upload-progress-wrap" hidden class="space-y-1 pt-1">
+            <div class="flex justify-between text-[11px] text-muted-grey"><span>Uploading...</span><span id="gal-upload-pct">0%</span></div>
+            <div class="w-full h-2 bg-surface-container-low rounded-full overflow-hidden">
+              <div id="gal-upload-bar" class="h-full bg-royal-blue transition-all" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Option 2: External Image URL -->
+        <div id="gal-url-panel" hidden class="space-y-2">
+          <label for="gal-url-input" class="block text-xs font-label font-semibold">External Image URL (HTTP/HTTPS)</label>
+          <input id="gal-url-input" type="url" maxlength="1024" placeholder="https://example.com/photo.jpg" class="w-full rounded-[10px] border-outline text-sm">
+          <p class="text-[11px] text-muted-grey">External URLs are stored directly without uploading to Cloudinary.</p>
+        </div>
+
+        <div id="gal-preview-wrap" hidden class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-low">
+          <img id="gal-preview-img" src="" alt="Preview" class="w-full h-40 object-contain">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="gal-img-category" class="block text-xs font-label font-semibold mb-1">Gallery Category *</label>
+            <select id="gal-img-category" required class="w-full rounded-[10px] border-outline text-sm"></select>
+          </div>
+          <div>
+            <label for="gal-img-order" class="block text-xs font-label font-semibold mb-1">Display Order *</label>
+            <input id="gal-img-order" type="number" min="1" value="1" required class="w-full rounded-[10px] border-outline text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label for="gal-img-title" class="block text-xs font-label font-semibold mb-1">Image Title</label>
+          <input id="gal-img-title" type="text" maxlength="160" placeholder="e.g. Perfectdoc Zirakpur Service Desk" class="w-full rounded-[10px] border-outline text-sm">
+        </div>
+
+        <div>
+          <label for="gal-img-desc" class="block text-xs font-label font-semibold mb-1">Image Description (Optional)</label>
+          <textarea id="gal-img-desc" rows="2" maxlength="1500" class="w-full rounded-[10px] border-outline text-sm"></textarea>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+          <input id="gal-img-active" type="checkbox" checked class="rounded border-outline text-royal-blue">
+          <span>Active (visible on public gallery)</span>
+        </label>
+
+        <div class="flex justify-end gap-3 pt-2 border-t border-outline-variant">
+          <button type="button" class="close-gal-modal px-4 py-2 rounded-[10px] border border-outline text-xs font-label font-semibold" data-target="gal-image-modal">Cancel</button>
+          <button type="submit" id="gal-save-btn" class="px-5 py-2 rounded-[10px] bg-royal-blue hover:bg-royal-blue-hover text-white text-xs font-label font-semibold">Save Image</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manage Gallery Categories Modal -->
+  <div id="gal-cats-modal" hidden class="fixed inset-0 z-50 pd-modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gal-cats-title">
+    <div class="bg-surface border border-outline-variant rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+        <h2 id="gal-cats-title" class="font-headline text-xl font-bold">Gallery Categories</h2>
+        <button type="button" class="close-gal-modal p-1 rounded-lg text-muted-grey hover:bg-surface-container-low" data-target="gal-cats-modal">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="gal-cat-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+        <input type="hidden" id="gal-cat-id">
+        <div class="sm:col-span-5">
+          <label for="gal-cat-name" class="block text-xs font-label font-semibold mb-1">Category Name *</label>
+          <input id="gal-cat-name" type="text" required maxlength="120" class="w-full rounded-[10px] border-outline text-sm">
+        </div>
+        <div class="sm:col-span-2">
+          <label for="gal-cat-order" class="block text-xs font-label font-semibold mb-1">Order</label>
+          <input id="gal-cat-order" type="number" min="1" value="1" required class="w-full rounded-[10px] border-outline text-sm">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="inline-flex items-center gap-1.5 text-xs pb-2">
+            <input id="gal-cat-active" type="checkbox" checked class="rounded border-outline text-royal-blue">
+            <span>Active</span>
+          </label>
+        </div>
+        <div class="sm:col-span-3 flex gap-2">
+          <button type="submit" class="flex-1 py-2 px-3 rounded-[10px] bg-royal-blue text-white text-xs font-label font-semibold">Save</button>
+          <button type="button" id="gal-cat-reset-btn" class="py-2 px-2.5 rounded-[10px] border border-outline text-xs font-label">Clear</button>
+        </div>
+      </form>
+
+      <div id="gal-cats-list" class="divide-y divide-outline-variant border border-outline-variant rounded-xl overflow-hidden"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/gallery.js"></script>
+</body>
+</html>
