@@ -5,11 +5,8 @@ services:
     image: mysql:8.0
     container_name: perfectdoc-mysql
     restart: unless-stopped
-    environment:
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-perfectdoc_db}
-      MYSQL_USER: ${MYSQL_USER:-perfectdoc_user}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD must be set in .env}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD must be set in .env}
+    env_file:
+      - /etc/perfectdoc/env/one.env
     volumes:
       - perfectdoc_mysql_data:/var/lib/mysql
     command:
@@ -32,14 +29,14 @@ services:
     container_name: perfectdoc-backend
     restart: unless-stopped
     env_file:
-      - .env
+      - /etc/perfectdoc/env/one.env
     environment:
       MYSQL_HOST: mysql
       MYSQL_PORT: 3306
     ports:
       - "127.0.0.1:8100:8000"
     volumes:
-      - ./secrets:/run/secrets:ro
+      - /etc/perfectdoc/secrets:/run/secrets:ro
     depends_on:
       mysql:
         condition: service_healthy
